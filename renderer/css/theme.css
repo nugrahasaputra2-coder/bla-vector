@@ -1,0 +1,80 @@
+/* BLA Layout — InDesign-style interface theme (loaded after bla-tokens.css).
+   The app sets <html data-theme="dark|light">; dark (medium gray) is the default, like InDesign. */
+
+:root, :root[data-theme="dark"] {
+  --bg-app: #2f2f2f;        /* menu bar, control bar, status bar */
+  --bg-surface: #3a3a3a;    /* tools + panels */
+  --bg-raised: #454545;     /* menus, dialogs, buttons */
+  --bg-sunken: #2a2a2a;     /* pasteboard */
+  --bg-inset: #262626;      /* input fields */
+  --bg-hover: #4d4d4d;
+  --bg-active: #565656;
+  --bg-selected: #2d5c8f;
+  --bg-overlay: rgba(0, 0, 0, .45);
+  --border: #262626;
+  --border-strong: #5a5a5a;
+  --border-focus: #4b9cf5;
+  --text: #e2e2e2;
+  --text-muted: #b5b5b5;
+  --text-subtle: #8c8c8c;
+  --text-disabled: #6b6b6b;
+  --text-on-accent: #ffffff;
+  --accent: #378ef0;
+  --accent-hover: #4b9cf5;
+  --accent-active: #2680eb;
+  --accent-soft: rgba(55, 142, 240, .24);
+  --accent-soft-hover: rgba(55, 142, 240, .36);
+  --accent-text: #6eb2ff;
+  --accent-ring: rgba(55, 142, 240, .45);
+  --tab-bg: #2b2b2b;
+  --tab-active: #3a3a3a;
+  --ruler-bg: #3a3a3a;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg-app: #dedede;
+  --bg-surface: #f0f0f0;
+  --bg-raised: #fafafa;
+  --bg-sunken: #c8c8c8;
+  --bg-inset: #ffffff;
+  --bg-hover: #e1e1e1;
+  --bg-active: #d2d2d2;
+  --bg-selected: #cfe2fb;
+  --bg-overlay: rgba(0, 0, 0, .3);
+  --border: #c4c4c4;
+  --border-strong: #a8a8a8;
+  --border-focus: #2680eb;
+  --text: #2c2c2c;
+  --text-muted: #555555;
+  --text-subtle: #7a7a7a;
+  --text-disabled: #a5a5a5;
+  --text-on-accent: #ffffff;
+  --accent: #2680eb;
+  --accent-hover: #1473e6;
+  --accent-active: #0d66d0;
+  --accent-soft: rgba(38, 128, 235, .16);
+  --accent-soft-hover: rgba(38, 128, 235, .26);
+  --accent-text: #0d66d0;
+  --accent-ring: rgba(38, 128, 235, .4);
+  --tab-bg: #d6d6d6;
+  --tab-active: #f0f0f0;
+  --ruler-bg: #f0f0f0;
+  color-scheme: light;
+}
+
+/* compact, square-ish controls like InDesign */
+:root {
+  --font-ui: "Segoe UI", system-ui, sans-serif;
+  --text-xs: 10.5px;
+  --text-sm: 11px;
+  --text-md: 12px;
+  --text-lg: 14px;
+  --control-h: 24px;
+  --control-h-sm: 21px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+}

@@ -1,0 +1,219 @@
+/* ==========================================================================
+   BLA design tokens — shared by every BLA application.
+   Calm, professional, "architectural": warm neutrals + one terracotta accent.
+
+   Theme selection:
+     <html data-theme="light|dark">  → explicit (set by the app from the user's setting)
+     no data-theme                   → follows the system (prefers-color-scheme)
+   Only tokens live here. Components are in base.css.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- surfaces (back → front) ---- */
+  --bg-app: #f4f1ec;        /* window chrome: tab strip, status bar */
+  --bg-surface: #fbfaf8;    /* toolbars, side panels */
+  --bg-raised: #ffffff;     /* cards, dialogs, menus, inputs */
+  --bg-sunken: #e8e4dc;     /* document canvas behind pages */
+  --bg-inset: #f1eee8;      /* wells, table headers, code */
+  --bg-hover: rgba(72, 54, 36, 0.07);
+  --bg-active: rgba(72, 54, 36, 0.12);
+  --bg-selected: #f6e4db;
+  --bg-overlay: rgba(38, 30, 22, 0.42);
+
+  /* ---- lines ---- */
+  --border: #e0dad0;
+  --border-strong: #c9c1b4;
+  --border-focus: #c4532d;
+
+  /* ---- text ---- */
+  --text: #26221d;
+  --text-muted: #675f55;    /* ≥ 5.5:1 on surfaces */
+  --text-subtle: #8a8277;   /* hints, placeholders (≥ 3.5:1) */
+  --text-disabled: #b0a89c;
+  --text-on-accent: #ffffff;
+
+  /* ---- accent: terracotta ---- */
+  --accent: #c4532d;        /* 4.5:1 with white text */
+  --accent-hover: #b0471f;
+  --accent-active: #983b19;
+  --accent-soft: #f6e4db;   /* tinted backgrounds */
+  --accent-soft-hover: #f0d5c8;
+  --accent-text: #a5411d;   /* accent used as text/icon on light surfaces (≥ 5.5:1) */
+  --accent-ring: rgba(196, 83, 45, 0.32);
+
+  /* ---- semantic ---- */
+  --success: #2e7d4f;
+  --success-soft: #e2f1e7;
+  --warning: #a86a10;
+  --warning-soft: #f8ecd2;
+  --danger: #c0352b;
+  --danger-hover: #a82c23;
+  --danger-soft: #f9e1de;
+  --info: #2c6aa6;
+  --info-soft: #e0ecf7;
+
+  /* ---- shadows ---- */
+  --shadow-color: 40, 28, 16;
+  --shadow-1: 0 1px 2px rgba(var(--shadow-color), 0.08);
+  --shadow-2: 0 2px 6px rgba(var(--shadow-color), 0.1), 0 1px 2px rgba(var(--shadow-color), 0.06);
+  --shadow-3: 0 8px 24px rgba(var(--shadow-color), 0.14), 0 2px 6px rgba(var(--shadow-color), 0.08);
+  --shadow-4: 0 20px 48px rgba(var(--shadow-color), 0.22), 0 4px 12px rgba(var(--shadow-color), 0.1);
+  --shadow-page: 0 1px 3px rgba(var(--shadow-color), 0.18), 0 4px 14px rgba(var(--shadow-color), 0.1);
+
+  /* ---- radius ---- */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 999px;
+
+  /* ---- spacing (4px grid) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- typography ---- */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;          /* base UI size */
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.45;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---- control sizes ---- */
+  --control-h: 30px;
+  --control-h-sm: 24px;
+  --control-h-lg: 38px;
+  --icon-size: 18px;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 90ms;
+  --dur: 160ms;
+  --dur-slow: 240ms;
+
+  /* ---- layers ---- */
+  --z-sticky: 10;
+  --z-dropdown: 1000;
+  --z-toast: 1100;
+  --z-tooltip: 1200;
+}
+
+/* Dark values, written once and applied both for an explicit dark theme and for "follow system". */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #171513;
+  --bg-surface: #201d1a;
+  --bg-raised: #2a2622;
+  --bg-sunken: #100f0d;
+  --bg-inset: #1b1916;
+  --bg-hover: rgba(255, 240, 222, 0.07);
+  --bg-active: rgba(255, 240, 222, 0.12);
+  --bg-selected: #40261b;
+  --bg-overlay: rgba(0, 0, 0, 0.58);
+
+  --border: #37322c;
+  --border-strong: #4d463e;
+  --border-focus: #e07a52;
+
+  --text: #ede8e1;
+  --text-muted: #aba398;
+  --text-subtle: #82796e;
+  --text-disabled: #5e574f;
+  --text-on-accent: #ffffff;
+
+  --accent: #c4532d;
+  --accent-hover: #d2623c;
+  --accent-active: #b0471f;
+  --accent-soft: #3a231a;
+  --accent-soft-hover: #482b1f;
+  --accent-text: #ee9270;
+  --accent-ring: rgba(224, 122, 82, 0.4);
+
+  --success: #5fb884;
+  --success-soft: #1d3327;
+  --warning: #dba649;
+  --warning-soft: #3a2e16;
+  --danger: #e5675c;
+  --danger-hover: #ee7d73;
+  --danger-soft: #3d1f1c;
+  --info: #6ba6dc;
+  --info-soft: #1a2c3d;
+
+  --shadow-color: 0, 0, 0;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-4: 0 20px 48px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.36);
+  --shadow-page: 0 1px 3px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --bg-app: #171513;
+    --bg-surface: #201d1a;
+    --bg-raised: #2a2622;
+    --bg-sunken: #100f0d;
+    --bg-inset: #1b1916;
+    --bg-hover: rgba(255, 240, 222, 0.07);
+    --bg-active: rgba(255, 240, 222, 0.12);
+    --bg-selected: #40261b;
+    --bg-overlay: rgba(0, 0, 0, 0.58);
+
+    --border: #37322c;
+    --border-strong: #4d463e;
+    --border-focus: #e07a52;
+
+    --text: #ede8e1;
+    --text-muted: #aba398;
+    --text-subtle: #82796e;
+    --text-disabled: #5e574f;
+    --text-on-accent: #ffffff;
+
+    --accent: #c4532d;
+    --accent-hover: #d2623c;
+    --accent-active: #b0471f;
+    --accent-soft: #3a231a;
+    --accent-soft-hover: #482b1f;
+    --accent-text: #ee9270;
+    --accent-ring: rgba(224, 122, 82, 0.4);
+
+    --success: #5fb884;
+    --success-soft: #1d3327;
+    --warning: #dba649;
+    --warning-soft: #3a2e16;
+    --danger: #e5675c;
+    --danger-hover: #ee7d73;
+    --danger-soft: #3d1f1c;
+    --info: #6ba6dc;
+    --info-soft: #1a2c3d;
+
+    --shadow-color: 0, 0, 0;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-4: 0 20px 48px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.36);
+    --shadow-page: 0 1px 3px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:">
+  <title>BLA Vector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1e20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BLA Vector">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" href="../web/icon-192.png">
+  <link rel="apple-touch-icon" href="../web/icon-180.png">
+  <link rel="stylesheet" href="css/bla-tokens.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="../web/web.css">
+  <script src="../vendor/paper/paper-core.min.js"></script>
+  <script type="module" src="../web/bla-web.js"></script>
+  <script type="module" src="../web/touch.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header id="menubar"></header>
+    <div id="ctrlbar"></div>
+    <main>
+      <nav id="toolbar"></nav>
+      <section id="canvas-wrap"><canvas id="cv"></canvas></section>
+      <aside id="panels"></aside>
+    </main>
+    <footer id="status"></footer>
+  </div>
+  <div id="toast"></div>
+</body>
+</html>

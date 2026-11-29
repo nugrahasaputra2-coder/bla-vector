@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Panduan Singkat BLA Vector</title>
+<style>
+.guide h2{font-size:14px;margin:14px 0 4px;color:#8c6a3f}
+.guide h3{font-size:12.5px;margin:8px 0 2px}
+.guide p,.guide li{margin:2px 0}
+.guide ul,.guide ol{margin:2px 0 6px 18px;padding:0}
+.guide kbd{font:11px Consolas,monospace;border:1px solid #888;border-radius:3px;padding:0 4px}
+.guide table{border-collapse:collapse;margin:4px 0;width:100%}
+.guide td{border-top:1px solid rgba(128,128,128,.35);padding:2px 6px;vertical-align:top}
+.guide .note{border-left:3px solid #8c6a3f;padding:2px 8px;margin:6px 0}
+</style></head>
+<body><main>
+<p><b>BLA Vector</b> adalah aplikasi gambar vektor Birka (setara Illustrator) untuk diagram, presentasi, kop gambar, jadwal dan laporan. Berkas tersimpan sebagai <b>.blav</b>. Panduan ini cukup untuk mulai bekerja dalam 10 menit.</p>
+
+<h2>1. Memulai proyek</h2>
+<ol>
+<li><b>File › Baru dari Templat Birka…</b> → pilih <i>Kop Gambar A3/A4</i>, <i>Presentasi 16:9</i> atau <i>Laporan Mingguan</i>, isi nama proyek.</li>
+<li><b>File › Isi Data Kop / Templat…</b> → isi proyek, lokasi, pemilik, tahap, nama penggambar. Isian bertanda <b>*</b> (judul gambar, skala, kode) hanya untuk lembar yang aktif; lainnya otomatis ke semua lembar.</li>
+<li><b>File › Tambah Lembar Kop</b> menambah lembar baru dengan kode berikutnya (A-101 → A-102). Nomor lembar "01 / 05" diperbarui otomatis.</li>
+<li>Simpan di folder proyek di Google Drive: <kbd>Ctrl+S</kbd>. Nama berkas: <code>KODEPROYEK_Isi_v01.blav</code>.</li>
+</ol>
+<p class="note">Kop gambar ada di layer <b>Kop Gambar</b> yang dikunci, supaya tidak tergeser. Gambar kerja di layer <b>Gambar</b>. Untuk mengubah kop, buka kunci layer di panel Layers.</p>
+
+<h2>2. Shortcut yang paling sering dipakai</h2>
+<table>
+<tr><td><kbd>V</kbd> Pilih</td><td><kbd>A</kbd> Pilih titik</td><td><kbd>P</kbd> Pen</td><td><kbd>T</kbd> Teks</td></tr>
+<tr><td><kbd>M</kbd> Persegi</td><td><kbd>L</kbd> Elips</td><td><kbd>\</kbd> Garis</td><td><kbd>Space</kbd> Geser layar</td></tr>
+<tr><td><kbd>Ctrl+G</kbd> Grup</td><td><kbd>Ctrl+D</kbd> Ulangi transformasi</td><td><kbd>Ctrl+0</kbd> Pas artboard</td><td><kbd>Ctrl+Z</kbd> Undo</td></tr>
+<tr><td><kbd>Ctrl+Shift+P</kbd> Place gambar</td><td><kbd>Ctrl+Alt+E</kbd> PNG</td><td><kbd>Ctrl+Alt+P</kbd> PDF</td><td><kbd>F1</kbd> Semua shortcut</td></tr>
+</table>
+
+<h2>3. Pekerjaan umum di Birka</h2>
+<h3>Gambar dari AutoCAD / SketchUp</h3>
+<ul><li><b>File › Open</b> berkas <b>.dxf</b>, atau <b>Place</b> PNG/PDF hasil ekspor SketchUp/LayOut. Atur skala lewat panel Transform (satuan mm).</li></ul>
+<h3>Presentasi klien</h3>
+<ul><li>Templat Presentasi berisi sampul, agenda, pembatas bagian, halaman isi dan penutup. Tambah slide lewat menu Slide, tayangkan dengan mode Presentasi, ekspor PDF untuk dikirim.</li></ul>
+<h3>Jadwal &amp; laporan mingguan</h3>
+<ul><li>Objek › Tabel &amp; Grafik untuk jadwal Gantt / kurva S dari Excel atau CSV. Templat Laporan Mingguan berisi progres, kendala, dokumentasi foto dan tanda tangan.</li></ul>
+<h3>Cetak</h3>
+<ul><li><b>File › Export PDF</b> untuk kirim/cetak biasa. <b>Ekspor PDF Cetak (CMYK)</b> dan <b>Preflight</b> hanya untuk percetakan; tanyakan dulu spesifikasinya ke percetakan.</li></ul>
+
+<h2>4. Keamanan data</h2>
+<ul>
+<li><b>Simpan otomatis</b>: tiap 3 menit BLA Vector menyimpan cadangan pemulihan (berkas asli tidak ditimpa). Atur di <b>File › Simpan Otomatis…</b>.</li>
+<li>Kalau aplikasi tertutup mendadak (crash, listrik padam), saat dibuka lagi akan muncul <b>Pulihkan Dokumen</b>. Klik <i>Pulihkan</i>, lalu segera <kbd>Ctrl+S</kbd>. Bisa juga dibuka lewat <b>File › Pulihkan Dokumen…</b>.</li>
+<li>Tetap biasakan <kbd>Ctrl+S</kbd> dan naikkan versi (<code>_v02</code>) sebelum perubahan besar.</li>
+</ul>
+
+<h2>5. Templat tim</h2>
+<ul><li>Dokumen yang sudah rapi bisa dijadikan templat untuk semua orang: <b>File › Simpan sebagai Templat Tim…</b>. Templat tersimpan di folder Drive <code>BLA Vector\Templat</code> dan muncul di <b>Baru dari Templat</b> dengan awalan "Tim:".</li></ul>
+
+<h2>6. Kalau ada masalah</h2>
+<ul>
+<li>Setiap error tercatat otomatis ke Drive <code>BLA Vector\Log</code> (satu berkas per komputer), jadi tidak perlu screenshot error.</li>
+<li>Beri tahu Kanda: <i>apa yang sedang dikerjakan</i> dan <i>jam berapa</i>. Folder log bisa dibuka lewat <b>Help › Buka Folder Log</b>.</li>
+<li>Pembaruan aplikasi datang otomatis. Kalau ada notifikasi pembaruan, simpan pekerjaan lalu klik <i>Pasang</i>.</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,39 @@
+{
+    "name":  "BLA Vector",
+    "short_name":  "BLA Vector",
+    "description":  "Aplikasi gambar vektor Birka: diagram, presentasi, kop gambar, laporan.",
+    "id":  "./",
+    "start_url":  "./renderer/index.html",
+    "scope":  "./",
+    "display":  "standalone",
+    "orientation":  "any",
+    "background_color":  "#1e1e20",
+    "theme_color":  "#1e1e20",
+    "icons":  [
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "web/icon-192.png"
+                  },
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "web/icon-512.png"
+                  }
+              ],
+    "file_handlers":  [
+                          {
+                              "accept":  {
+                                             "image/svg+xml":  [
+                                                                   ".svg"
+                                                               ],
+                                             "application/octet-stream":  [
+                                                                              ".blav"
+                                                                          ]
+                                         },
+                              "action":  "./renderer/index.html"
+                          }
+                      ]
+}

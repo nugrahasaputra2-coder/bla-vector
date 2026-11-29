@@ -1,0 +1,52 @@
+/* BLA Vector — web build only (iPad / iPhone / Mac browsers). Injected after the app stylesheets by scripts/build-web.ps1. */
+
+html.is-apple body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; }
+
+/* full height that follows the iPad toolbar / keyboard, plus safe areas when installed to the Home Screen */
+html.bla-web, html.bla-web body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html.bla-web #app { height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
+html.bla-web #cv { touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* ---------- touch: bigger targets on iPad ---------- */
+@media (pointer: coarse) {
+  html.bla-web #app { grid-template-rows: 40px 44px 1fr 26px; }
+  html.bla-web main { grid-template-columns: 54px 1fr 290px; }
+  html.bla-web .menu-top { padding: 8px 12px; font-size: 14px; }
+  html.bla-web .menu-item { padding: 9px 18px 9px 30px; font-size: 14px; }
+  html.bla-web .tool { width: 44px; height: 42px; }
+  html.bla-web .flyout .tool { height: 42px; }
+  html.bla-web #ctrlbar { overflow-x: auto; }
+  html.bla-web .panel > h3 { padding: 10px 12px; font-size: 12px; }
+  html.bla-web input, html.bla-web select, html.bla-web textarea { font-size: 16px; } /* stops Safari zooming in on focus */
+  html.bla-web .modal button, html.bla-web .bla-web-confirm button { min-height: 40px; padding: 0 16px; }
+}
+
+/* narrow screens (iPad split view / iPhone): panels slide under, canvas first */
+@media (max-width: 820px) {
+  html.bla-web main { grid-template-columns: 54px 1fr 0; }
+  html.bla-web #panels { display: none; }
+  html.bla-web.panels-open main { grid-template-columns: 54px 1fr 270px; }
+  html.bla-web.panels-open #panels { display: block; }
+}
+
+/* ---------- confirm dialog (replaces the native Windows message box) ---------- */
+.bla-web-confirm { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(0, 0, 0, .45); }
+.bla-web-confirm .box { min-width: 300px; max-width: min(460px, 92vw); background: var(--bg-raised, #2b2b2b); color: var(--text, #eee); border: 1px solid var(--border, #444); border-radius: 10px; padding: 18px 18px 14px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
+.bla-web-confirm .msg { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.bla-web-confirm .det { color: var(--text-muted, #aaa); white-space: pre-wrap; margin-bottom: 14px; }
+.bla-web-confirm .det:empty { display: none; }
+.bla-web-confirm .btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.bla-web-confirm button { min-height: 30px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--border-strong, #555); background: var(--bg-inset, #222); }
+.bla-web-confirm button.primary { background: var(--accent, #8c6a3f); color: var(--text-on-accent, #fff); border-color: transparent; }
+
+/* ---------- web-only touch helpers (floating buttons, see touch.js) ---------- */
+.bla-touchbar { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(36px + env(safe-area-inset-bottom)); z-index: 50; display: none; gap: 6px; }
+html.bla-touch .bla-touchbar { display: flex; }
+.bla-touchbar button { width: 46px; height: 46px; border-radius: 23px; border: 1px solid var(--border-strong, #555); background: var(--bg-raised, #2b2b2b); color: var(--text, #eee); font-size: 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+.bla-touchbar button.on { background: var(--accent, #8c6a3f); color: #fff; }
+/* keep the floating buttons off the side panels */
+html.bla-web .bla-touchbar { right: calc(302px + env(safe-area-inset-right)); }
+@media (max-width: 820px) {
+  html.bla-web .bla-touchbar { right: calc(12px + env(safe-area-inset-right)); }
+  html.bla-web.panels-open .bla-touchbar { right: calc(282px + env(safe-area-inset-right)); }
+}
