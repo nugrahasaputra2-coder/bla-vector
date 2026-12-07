@@ -212,7 +212,7 @@ export function buildMenus() {
       it('Tema Terang/Gelap', 'toggleTheme'),
     ] },
     { label: 'Window', items: [] },
-    { label: 'Help', items: [it('Panduan Singkat', 'quickGuide'), it('Buka Folder Log', 'openLogFolder'), sep, it('Tentang BLA Vector', 'about'), it('Periksa Pembaruan…', 'checkUpdates'), it('Shortcut', 'shortcuts', 'F1')] },
+    { label: 'Help', items: [it('Panduan Singkat', 'quickGuide'), it('Laporkan Masalah…', 'reportDialog'), it('Buka Folder Log', 'openLogFolder'), sep, it('Tentang BLA Vector', 'about'), it('Periksa Pembaruan…', 'checkUpdates'), it('Shortcut', 'shortcuts', 'F1')] },
   );
   emit('menus', MENUS);
   renderMenubar();

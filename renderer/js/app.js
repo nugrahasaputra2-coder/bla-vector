@@ -35,6 +35,7 @@ import * as V25 from './v25.js';
 import * as V26 from './v26.js';
 import * as V27 from './v27.js';
 import * as V28 from './v28.js';
+import * as V29 from './v29.js';
 import { CMD, confirmDiscard, openResult, placeImageBytes } from './cmd.js';
 import { S, on, emit } from './state.js';
 
@@ -212,10 +213,10 @@ async function bridgeRun(fn) {
     else if (S.undo.length === n0 + 1) S.undo[n0].label = 'Bridge';
     R.request();
   };
-  try { const result = await fn({ S, M, G, A, R, T, IO, UI, CMD, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, wait: A.wait }); finish(); return { ok: true, result }; }
+  try { const result = await fn({ S, M, G, A, R, T, IO, UI, CMD, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, wait: A.wait }); finish(); return { ok: true, result }; }
   catch (e) { try { finish(); } catch { /* */ } return { ok: false, error: String(e?.stack || e) }; }
 }
-window.BLAV = { bridgeRun, S, M, G, A, CMD, T, IO, R, UI, SVG, PF, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, register, emit, on };
+window.BLAV = { bridgeRun, S, M, G, A, CMD, T, IO, R, UI, SVG, PF, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, V29, register, emit, on };
 
 // ---------------------------------------------------------------- boot
 async function boot() {

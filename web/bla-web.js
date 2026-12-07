@@ -7,7 +7,7 @@
 //   /Downloads/<name>  everywhere else (Safari / iPad): saving DOWNLOADS the file (iPad: Files › Downloads)
 // Recent files, autosave (recovery) and templates are kept in IndexedDB on this device.
 
-const APP_VERSION = '0.28.0'; // replaced by build-web.ps1
+const APP_VERSION = '0.29.0'; // replaced by build-web.ps1
 const MAX_RECENT = 12;
 const MAX_RECENT_BYTES = 80 * 1024 * 1024;
 const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp'];
@@ -355,6 +355,25 @@ window.bla = {
       const n = `BLA-Vector-web-log-${new Date().toISOString().slice(0, 10)}.txt`;
       download(n, enc.encode(lines.map((l) => JSON.stringify(l)).join('\n')), 'text/plain');
       return 'Unduhan / ' + n;
+    },
+  },
+  // 0.29: the web version has no Drive — the report is downloaded as one .json file to send to the team (WA / email)
+  report: {
+    async capture() { return { ok: false }; },
+    async recent() { return logLines().slice(-8).map((l) => JSON.stringify(l)); },
+    async pendingCrash() { return null; },
+    async clearCrash() { return true; },
+    async paths() { return { inbox: null, outbox: '(unduhan)' }; },
+    async flush() { return 0; },
+    async testCrash() { return false; },
+    async send(r) {
+      const d = new Date(), z = (n) => String(n).padStart(2, '0');
+      const id = [d.getFullYear(), z(d.getMonth() + 1), z(d.getDate()), '-', z(d.getHours()), z(d.getMinutes()), z(d.getSeconds()), '-BLA-Vector-web'].join('');
+      const { doc, ...rest } = r || {};
+      const body = { id, app: 'BLA Vector (web)', version: APP_VERSION, at: d.toISOString(), userAgent: navigator.userAgent, ...rest, recentErrors: logLines().slice(-20) };
+      const n = 'Laporan-' + id + '.json';
+      download(n, enc.encode(JSON.stringify(body, null, 2)), 'application/json');
+      return { ok: true, id, dir: 'Unduhan / ' + n, where: 'download', files: [n] };
     },
   },
   recovery: {

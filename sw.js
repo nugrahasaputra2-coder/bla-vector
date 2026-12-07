@@ -1,6 +1,6 @@
 // BLA Vector web — service worker: works offline after the first visit, updates when a new build is published.
 // build-web.ps1 fills in VERSION and PRECACHE (JSON array of paths relative to this file).
-const VERSION = '0.28.0';
+const VERSION = '0.29.0';
 const CORE = `bla-vector-core-${VERSION}`;
 const LAZY = 'bla-vector-lazy';
 const PRECACHE = [
@@ -58,6 +58,7 @@ const PRECACHE = [
   "renderer/js/v26.js",
   "renderer/js/v27.js",
   "renderer/js/v28.js",
+  "renderer/js/v29.js",
   "vendor/imagetracer/imagetracer.js",
   "vendor/imagetracer/LICENSE",
   "vendor/opentype/LICENSE",
